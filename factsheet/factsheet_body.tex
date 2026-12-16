@@ -1,0 +1,130 @@
+% UPPET Challenge 2027 fact sheet: shared body. Do not edit; fill in factsheet_trackN.tex via the \answer fields.
+% \track (1, 2 or 3) is set by the wrapper factsheet_trackN.tex.
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{amssymb}
+\usepackage[colorlinks,allcolors=blue]{hyperref}
+\setlist{itemsep=1pt,parsep=0pt,topsep=2pt}
+\setlength{\parindent}{0pt}
+
+% \answer{text}: the participant's answer (replace the placeholder); \box / \tick: unchecked / checked box
+\newcommand{\answer}[1]{\par\smallskip\noindent\fcolorbox{gray}{gray!6}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{#1}}\par\medskip}
+\newcommand{\todoA}{\textcolor{gray}{\textit{(your answer)}}}
+\newcommand{\cbox}{$\square$}
+\newcommand{\tick}{$\boxtimes$}
+\newcommand{\q}[1]{\textbf{#1}}
+\newcommand{\trackname}{\ifcase\track\or Track 1: Single-Source Domain Generalization\or Track 2: Specialization\or Track 3: Detection and Pose Estimation\fi}
+
+\begin{document}
+{\Large\bfseries UPPET Challenge 2027 -- Fact Sheet}\\[2pt]
+{\large \trackname}\\[4pt]
+PBVS workshop @ CVPR 2027. Required from the top five teams of each track (code verification), welcome from every
+team. Send the PDF \emph{and} this \texttt{.tex} file to \texttt{pbvs.uppet.challenge@gmail.com} by
+\textbf{2 March 2027 AoE}. Keep the question
+numbers; answer every question (``none'' / ``n/a'' are valid answers). Numbers you report are quoted in the challenge
+paper together with the data they were measured on.
+
+\section{Team}
+\q{1.1 Team name and the Codabench user name of the single account the team submitted from in this track.}\answer{\teamname}
+\q{1.2 Members and affiliations; contact e-mail (institutional or company address; individual participants: a personal address).}\answer{\members}
+\q{1.3 Codabench ID of the final (counted) submission.} The archive with this ID is re-run in the verification.\answer{\submissionid}
+\q{1.4 Workshop paper.} Do you plan to submit a paper on your method to the PBVS 2027 workshop? Title, if known. Accepted papers are cited in the challenge paper.\answer{\coauthors}
+\q{1.5 Paper ID} in the PBVS 2027 submission system, once submitted (needed to link the paper to this fact sheet and to cite it if accepted), or ``no paper''.\answer{\paperid}
+
+\section{Method summary}
+\q{2.1 Name and summary (4--8 sentences):} key idea, model, data, training, inference.\answer{\summary}
+\q{2.2 Paper or report} (link or ``none''); a figure of the pipeline may be attached.\answer{\paperlink}
+
+\section{Model}
+\ifnum\track=3
+\q{3.0 Paradigm.} \cbox{} top-down (detector + pose model) \quad \cbox{} single-stage (one network) \quad \cbox{} other: \ldots\answer{\paradigm}
+\fi
+\q{3.1 Architecture} of every network (backbone, neck, head; heatmap / coordinate classification / regression).\answer{\architecture}
+\q{3.2 Size:} parameters (M) and GFLOPs per network at the input resolution used.\answer{\modelsize}
+\q{3.3 Input resolution}\ifnum\track=3{} (image size for detection and/or single-stage, crop size for pose)\fi.\answer{\resolution}
+\q{3.4 Ensembles and test-time augmentation} (number of models, flip, multi-scale, ...).\answer{\ensembles}
+
+\section{Pretrained weights}
+Only publicly released checkpoints of the allow-list (Terms, Sec.~2), trained only on the listed data in every
+stage; adapting them to the architecture (patch-embedding resizing, position-embedding interpolation, new heads) is
+allowed. For \emph{every} pretrained network: allow-list item, exact checkpoint (name and download URL), its SHA-256,
+and any adaptation.
+\answer{\pretrained}
+\q{4.1} \cbox{} No network was initialised from weights trained on pose, keypoint, detection or segmentation data
+(COCO, Objects365, AI Challenger, MPII, CrowdPose, ...), from CLIP-style or other foundation models outside the
+allow-list, or from weights fine-tuned on thermal data by anyone else.
+\ifnum\track=3\par\q{4.2 Detector / single-stage network.} Which allow-list checkpoint initialised the detector or the
+single-stage network (e.g.\ DINOv2 in the RF-DETR encoder, ImageNet-1k classification weights in YOLO), and which
+parts were trained from scratch.\answer{\detectorweights}\fi
+
+\section{Training}
+\ifnum\track=1
+\q{5.1 Per fold} (model for training set $k$ learns only from the UPPET training split of dataset $k$):
+\begin{center}\begin{tabularx}{\linewidth}{lXXX}\toprule
+Fold & data used for learning & epochs / iterations & differences to the other folds\\\midrule
+LLVIP & & & \\ OTP & & & \\ CAMEL & & & \\ TPE & & & \\\bottomrule\end{tabularx}\end{center}
+\else
+\q{5.1 Training data:} the UPPET training splits used (all four, a subset, ...), and how they were mixed or weighted.\answer{\trainingdata}
+\fi
+\q{5.2 Self-supervised or unsupervised stages} on the UPPET training images (method, epochs), or ``none''.\answer{\selfsup}
+\q{5.3 Distillation:} teacher architecture, teacher initialisation and training data\ifnum\track=1{} (per fold)\fi, loss; or ``none''.\answer{\distillation}
+\q{5.4 Augmentation:} all augmentations with their probabilities; thermal-specific ones; \emph{box perturbation}
+(jitter, truncation, simulated detector boxes) if any.\answer{\augmentation}
+\q{5.5 Schedule:} optimizer, learning rate and schedule, batch size, epochs, EMA, loss functions.\answer{\schedule}
+\q{5.6 Compute:} training hardware and total GPU hours (all models\ifnum\track=1{}, all folds\fi).\answer{\compute}
+
+\section{Model selection}
+Selection (checkpoint, hyperparameters, thresholds) may use any UPPET split and the development leaderboard. Which
+data did you use for selection, and roughly how many development submissions served this purpose?
+\answer{\selection}
+
+\section{Inference and efficiency}
+\q{7.1 Framework and precision:} PyTorch (eager / compiled), TensorRT, ONNX Runtime, ...; FP32 / FP16 / INT8 per network.\answer{\inference}
+\q{7.2 INT8 calibration} data (must be UPPET training images) and method, or ``no INT8''.\answer{\calibration}
+\q{7.3 Speed:} engines shipped in the submission or built in \texttt{load\_model}; batch size; measures taken to fit
+the time budget (pruning, distillation, quantization, token reduction, ...); \texttt{load\_model} and prediction
+time from the ingestion log of a development-phase submission on the A10\ifnum\track=1{} (per fold)\fi.\answer{\runtime}
+\ifnum\track=3
+\q{7.4 Detection and post-processing:} detector score threshold, NMS, maximum persons per image, how the person score is computed, handling of crowded scenes.\answer{\postprocessing}
+\fi
+
+\section{Domain generalization}
+\q{8.1 Measures for unseen cameras and scenes} (augmentation, normalisation, style randomisation, architecture choices, ...), and why.\answer{\generalization}
+\ifnum\track=1
+\q{8.2 Single source:} which training dataset gave the best and the worst transfer in your experiments, and what reduced the differences between folds?\answer{\singlesource}
+\fi
+\ifnum\track<3
+\q{8.3 Box robustness:} measures against boxes that differ from the UPPET ground-truth boxes (other annotators or a detector), if any.\answer{\boxrobustness}
+\fi
+
+\section{Ablations and insights}
+Report only what you measured, \emph{with the data it was measured on} (e.g. ``UPPET test, LLVIP only'', ``development
+leaderboard'', ``held-out OTP train split''). Numbers without their evaluation data cannot be used in the paper.
+\begin{center}\begin{tabularx}{\linewidth}{XXlX}\toprule
+Change & Evaluation data & Metric & Without / with \\\midrule
+ & & & \\ & & & \\ & & & \\\bottomrule\end{tabularx}\end{center}
+\answer{\insights}
+
+\section{Compliance}
+\cbox{} Learning (weights, statistics, calibration, pseudo-labels, teachers) used only the UPPET training data of this track\ifnum\track=1{}, and for fold $k$ only dataset $k$\fi.\\
+\cbox{} No UPPET test image and no external data (thermal, visible, synthetic, generated) was used for learning.\\
+\cbox{} All pretrained weights are listed in Sec.~4 and are on the allow-list.\\
+\cbox{} The submitted code runs without network access and processes every image independently, with the same
+model, weights and settings for every image\ifnum\track=1{} of a fold\fi{} (no switching by image size, name, id,
+order or task files); \texttt{load\_model} does not read evaluation images.\\
+\cbox{} The submission contains no UPPET test annotations and nothing derived from them or from test images.\\
+\cbox{} The team submitted from exactly one Codabench account in this track (the one given in 1.1).\\
+\cbox{} Training code, weights and a recipe that reproduces them are sent to the organizers by 2 March 2027.\\
+\cbox{} If ranked in the top five, the code is released under an OSI-approved open-source licence.
+
+\section{Reproducibility}
+\q{11.1} Code repository (URL or archive name) and licence.\answer{\repo}
+\q{11.2} Commands to train\ifnum\track=1{} each fold\fi{} and to build the submission archive; random seeds; expected training time.\answer{\commands}
+\q{11.3} Anything the organizers should know for the verification (deviations, known issues, rule questions).\answer{\notes}
+\end{document}
