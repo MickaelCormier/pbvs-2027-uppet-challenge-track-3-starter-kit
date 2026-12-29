@@ -37,7 +37,7 @@ cd example_submission && zip -r ../submission.zip . && cd ..
 
 ## Fact sheet (`factsheet/`)
 
-The top five teams of the final ranking send a fact sheet with their code by 2 March 2027 AoE (Terms, Sec. 5); it
+The top five teams of the final ranking send a fact sheet with their code by 1 March 2027 AoE (Terms, Sec. 5); it
 also declares the team, its members and its submitting account (Terms, Sec. 4). Template: `factsheet_track3.tex`
 (with `factsheet_body.tex`; replace every `\todoA`, tick boxes with `\tick`) and the blank PDF
 `factsheet_track3.pdf` to read the questions. Compile with `latexmk -pdf factsheet_track3.tex`.
