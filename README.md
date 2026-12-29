@@ -2,7 +2,7 @@
 
 ```
 example_submission/     run.py format example (NOT a baseline): zip its CONTENTS to submit
-recipes/                baseline recipes: training, export, TensorRT submission (allow-listed weights only)
+recipes/                starter recipes: training, export, TensorRT submission (allow-listed weights only)
 factsheet/              fact-sheet template of this track
 make_local_task.py      public UPPET test split -> the task layout used on the server
 check_submission.py     checks your run.py locally: output format and speed (no scoring)
@@ -46,9 +46,10 @@ also declares the team, its members and its submitting account (Terms, Sec. 4). 
 
 Questions: **pbvs.uppet.challenge@gmail.com**. Please always write to this challenge address, not to an organizer's personal or work address: all organizers read it, so someone can answer even when one of us is unavailable.
 
-## Baseline recipes (`recipes/`)
+## Starter recipes (`recipes/`)
 
-Every recipe starts **only from allow-listed weights** (Terms, Sec. 2), downloaded from their official source and
+The recipes show a complete, rule-compliant pipeline; they are starting points, not the organizers' baselines
+(those are stronger and appear on the leaderboard, Terms, Sec. 5). Every recipe starts **only from allow-listed weights** (Terms, Sec. 2), downloaded from their official source and
 checked against a pinned SHA-256. Each recipe folder has its own README with the exact commands.
 
 | Recipe | Model | Initialisation | Submission |
